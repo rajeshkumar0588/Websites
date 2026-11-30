@@ -1,0 +1,364 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Fonts ─────────────────────────────────────────────────────────── */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700&display=swap");
+
+:root {
+    /* Street Tales Productions — palette derived from the logo (black + red + amber) */
+    --st-bg: #050505;
+    --st-surface: #0a0a0a;
+    --st-surface-2: #111110;
+    --st-ink: #f6f2ea;
+    --st-ink-soft: #a19d94;
+    --st-ink-mute: #625e56;
+    --st-accent: #e5243b;             /* Street Tales red — from logo */
+    --st-accent-strong: #ff3145;
+    --st-accent-soft: rgba(229, 36, 59, 0.14);
+    --st-amber: #e8b84a;              /* streetlamp amber — from logo */
+    --st-line: rgba(246, 242, 234, 0.1);
+    --st-line-strong: rgba(246, 242, 234, 0.22);
+
+    /* shadcn tokens mapped to our palette */
+    --background: 0 0% 2%;
+    --foreground: 40 30% 94%;
+    --card: 0 0% 3%;
+    --card-foreground: 40 30% 94%;
+    --popover: 0 0% 2%;
+    --popover-foreground: 40 30% 94%;
+    --primary: 40 30% 94%;
+    --primary-foreground: 0 0% 3%;
+    --secondary: 24 6% 10%;
+    --secondary-foreground: 40 30% 94%;
+    --muted: 24 6% 10%;
+    --muted-foreground: 40 8% 60%;
+    --accent: 354 78% 51%;
+    --accent-foreground: 40 30% 94%;
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 40 30% 94%;
+    --border: 40 10% 20%;
+    --input: 40 10% 20%;
+    --ring: 354 78% 51%;
+    --radius: 0;
+}
+
+* {
+    border-color: hsl(var(--border));
+}
+
+html,
+body {
+    background: var(--st-bg);
+    color: var(--st-ink);
+    font-family: "Manrope", sans-serif;
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    letter-spacing: 0.005em;
+}
+
+body {
+    overscroll-behavior: none;
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+    overflow: hidden;
+}
+
+/* Typography */
+.font-serif {
+    font-family: "Cormorant Garamond", serif;
+}
+.font-sans {
+    font-family: "Manrope", sans-serif;
+}
+
+.eyebrow {
+    font-family: "Manrope", sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--st-ink-soft);
+}
+
+.display {
+    font-family: "Cormorant Garamond", serif;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.92;
+}
+
+.display-italic {
+    font-family: "Cormorant Garamond", serif;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+}
+
+/* Film grain overlay */
+.grain::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.08;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.85'/></svg>");
+}
+
+/* Vignette on hero */
+.vignette::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(
+        ellipse at center,
+        transparent 40%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+}
+
+/* Masked reveal */
+.mask-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.05em;
+}
+.mask-line > span {
+    display: inline-block;
+    will-change: transform;
+}
+
+/* Selection */
+::selection {
+    background: var(--st-accent);
+    color: var(--st-bg);
+}
+
+/* Custom cursor */
+.hide-cursor,
+.hide-cursor * {
+    cursor: none;
+}
+
+.st-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 999px;
+    background: var(--st-accent);
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transform: translate(-50%, -50%);
+    transition:
+        width 0.28s cubic-bezier(0.2, 0.9, 0.2, 1),
+        height 0.28s cubic-bezier(0.2, 0.9, 0.2, 1),
+        background 0.2s ease;
+}
+.st-cursor.grow {
+    width: 74px;
+    height: 74px;
+    background: rgba(203, 163, 106, 0.9);
+}
+.st-cursor .label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Manrope";
+    font-size: 10px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--st-bg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+.st-cursor.grow .label {
+    opacity: 1;
+}
+
+/* Marquee reset (react-fast-marquee handles motion) */
+.marquee-row {
+    border-block: 1px solid var(--st-line);
+    padding-block: 32px;
+    background: var(--st-bg);
+}
+
+/* Filmstrip strip element */
+.filmstrip {
+    background:
+        repeating-linear-gradient(
+            to right,
+            transparent 0 34px,
+            rgba(247, 245, 240, 0.06) 34px 36px
+        ),
+        linear-gradient(
+            to bottom,
+            transparent,
+            rgba(247, 245, 240, 0.02),
+            transparent
+        );
+}
+
+/* Buttons */
+.st-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 16px 26px;
+    border: 1px solid var(--st-ink);
+    color: var(--st-ink);
+    background: transparent;
+    font-family: "Manrope";
+    font-weight: 400;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    transition:
+        background-color 0.35s ease,
+        color 0.35s ease,
+        border-color 0.35s ease;
+    cursor: pointer;
+}
+.st-btn:hover {
+    background: var(--st-ink);
+    color: var(--st-bg);
+}
+.st-btn--ghost {
+    border-color: var(--st-line-strong);
+    color: var(--st-ink-soft);
+}
+.st-btn--ghost:hover {
+    background: transparent;
+    color: var(--st-ink);
+    border-color: var(--st-ink);
+}
+.st-btn--accent {
+    border-color: var(--st-accent);
+    color: var(--st-accent);
+}
+.st-btn--accent:hover {
+    background: var(--st-accent);
+    color: var(--st-ink);
+    border-color: var(--st-accent);
+}
+.st-btn--amber {
+    border-color: var(--st-amber);
+    color: var(--st-amber);
+}
+.st-btn--amber:hover {
+    background: var(--st-amber);
+    color: var(--st-bg);
+}
+
+/* Section rhythm */
+.section {
+    padding-block: clamp(96px, 12vw, 200px);
+}
+
+/* Divider */
+.hairline {
+    height: 1px;
+    background: var(--st-line);
+}
+
+/* Poster spotlight (filmography card) */
+.poster {
+    position: relative;
+    overflow: hidden;
+    background: var(--st-surface);
+}
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition:
+        transform 0.9s cubic-bezier(0.2, 0.9, 0.2, 1),
+        filter 0.6s ease;
+    filter: grayscale(0.35) contrast(1.05);
+}
+.poster:hover img {
+    transform: scale(1.04);
+    filter: grayscale(0) contrast(1.1);
+}
+.poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.85) 0%,
+        rgba(0, 0, 0, 0.15) 45%,
+        transparent 100%
+    );
+    pointer-events: none;
+}
+
+.link-underline {
+    position: relative;
+}
+.link-underline::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -4px;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.2, 1);
+}
+.link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* Form fields */
+.st-field {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid var(--st-line);
+    padding: 18px 0 14px;
+    color: var(--st-ink);
+    font-family: "Manrope";
+    font-size: 15px;
+    letter-spacing: 0.01em;
+    transition: border-color 0.3s ease;
+}
+.st-field::placeholder {
+    color: var(--st-ink-mute);
+    letter-spacing: 0.02em;
+}
+.st-field:focus {
+    outline: none;
+    border-bottom-color: var(--st-accent);
+}
+
+/* Hide scrollbars on horizontal rails */
+.no-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+.no-scrollbar {
+    scrollbar-width: none;
+}

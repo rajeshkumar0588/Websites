@@ -1,0 +1,40 @@
+{
+  "summary": "Full backend + frontend regression of the Street Tales redesign. Backend: 16 pytest cases across health, filmography (slug/description), blog, contact (new company/project_stage fields), auth and admin CRUD/stats — all passed against the public ingress URL. Email path confirmed via backend logs: 'Resend direct sent to [...] — id=...' at HTTP 200. Frontend: all 15 required home data-testids present with zero console errors, all 6 nav links route correctly and destination pages mount, /work filter chips + card -> /work/<slug> project detail works, /contact form submits (POST /api/contact 200), shows Sonner success toast and fully resets state; record persisted with company + project_stage verified via GET /api/admin/contacts. Mobile (390px) drawer nav works, no broken images on /studio, /people, /journal.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/contact", "issue": "Notification email is awaited inline (send_email up to 30s httpx timeout) inside the request handler; a slow/hanging Resend call will stall the visitor's form response. Consider BackgroundTasks."},
+      {"endpoint": "POST /api/auth/login", "issue": "No brute-force lockout/rate limiting (playbook item 4 not implemented); unlimited wrong-password attempts return 401. Auth is Bearer-JWT only, so httpOnly-cookie playbook checks (item 2) do not apply by design."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/work filter chips", "issues": ["'Shows' returns the exact same 8 items as 'Series' and 'Post' returns all 12 items (same as 'All') — two of five chips are non-functional duplicates and mislead users (catForFilter in Work.jsx returns true for 'Post')."]},
+      {"screen": "Home hero (1920x1080)", "issues": ["The vertical 'SCROLL' indicator overlaps the hero sub-paragraph text ('...final finishing — we build films'), causing a legibility collision."]},
+      {"screen": "Mobile 390px (all pages)", "issues": ["Custom cursor element (Cursor.jsx / data-testid custom-cursor) still renders on touch/small viewports and appears as a stray red dot in mid-screen; should be disabled below lg / for pointer:coarse."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/backend_test.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Make /work 'Shows' and 'Post' chips filter meaningfully (or remove them) — currently duplicates of Series/All.",
+    "Fix Home hero SCROLL indicator overlapping the sub-headline paragraph.",
+    "Hide the custom cursor on touch/mobile viewports.",
+    "Optional hardening: move contact notification email to FastAPI BackgroundTasks and add login rate limiting."
+  ],
+  "critical_code_review_comments": [
+    "Work.jsx catForFilter: 'Post' branch returns true unconditionally and 'Shows' aliases 'Series' — filter taxonomy needs real data (e.g. a format/type field on films).",
+    "server.py create_contact awaits send_email inline; a 30s Resend timeout would be user-visible latency.",
+    "CORS default is os.environ.get('CORS_ORIGINS','*') combined with allow_credentials=True — wildcard + credentials is rejected by browsers and is unsafe; require explicit origins.",
+    "server.py is 525 lines and mixes seed data, email transport, models and routes — split into modules before it grows further."
+  ],
+  "updated_files": ["/app/backend/tests/backend_test.py"],
+  "success_rate": {"backend": "100% (16/16)", "frontend": "100% of requested flows passed; 3 cosmetic/logic polish items"},
+  "seed_data_creation": "Created and then deleted TEST_-prefixed contact submissions (TEST_QA Reviewer, TEST_Minimal, TEST_Patch, TEST_UI Reviewer). No seeded content modified.",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "admin@streettales.co / StreetTales@2025 (login returns access_token; /api/auth/me returns role admin, no password_hash leak)",
+  "context_for_next_testing_agent": "Use /app/backend/tests/backend_test.py as the regression suite (session-scoped auth fixture parses /app/memory/test_credentials.md; note the md uses bold markdown so the regex must strip '**'). Do NOT use *.test email domains — Pydantic EmailStr rejects reserved TLDs; use @qa-streettales.com. All 12 film slugs resolve via GET /api/filmography/{slug}; unknown slug -> 404 and the frontend shows a graceful 'Project not found' fallback (expected 404 console noise on that route). Remaining open items are cosmetic: work filter duplicates, hero SCROLL overlap, mobile custom cursor.",
+  "rca_of_the_issue": "No functional defects found. Earlier test-run failures were test-side only: (1) credential regex captured '**' from the bold markdown in test_credentials.md, (2) example.test emails are rejected by email-validator as a reserved TLD. Both fixed in the test file; suite is green."
+}

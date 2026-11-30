@@ -1,0 +1,6 @@
+/* App-level utilities intentionally minimal — global styling lives in index.css */
+.App {
+    min-height: 100vh;
+    background: var(--st-bg);
+    color: var(--st-ink);
+}

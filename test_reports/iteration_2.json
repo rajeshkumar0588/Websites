@@ -1,0 +1,32 @@
+{
+  "summary": "Backend-only regression for /api/admin/stats $facet refactor. Created pytest suite covering 401 unauthenticated access, JWT login, stats keys/sum invariant, full contact lifecycle (POST /contact -> increments total & new; PATCH status=read -> moves new->read; DELETE -> decrements total), filmography count (12), and health. All 6 tests passed against the external ingress URL.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_admin_stats_regression.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "server.py: refactored /admin/stats uses a single $facet aggregation — correct output shape and math verified (total == new + read + archived).",
+    "CORS middleware sets allow_credentials=True with allow_origins defaulting to '*' — browsers reject credentialed requests with wildcard. Set explicit CORS_ORIGINS in prod .env (deployment concern, not new to this refactor).",
+    "seed_admin/seed_content should be idempotent (verify updates existing admin on password change per playbook) — not exercised by this targeted regression."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_admin_stats_regression.py (new)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "n/a (skipped per request)"},
+  "test_credentials": "admin@streettales.co / StreetTales@2025 (from /app/memory/test_credentials.md) — login works, returns JWT via 'access_token' field.",
+  "seed_data_creation": "None persisted. Test creates 1 TEST_ contact and cleans it up via DELETE within the same test.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Regression suite at /app/backend/tests/test_admin_stats_regression.py loads REACT_APP_BACKEND_URL from /app/frontend/.env. Run with: python -m pytest backend/tests/test_admin_stats_regression.py -v -o addopts='' . Contact model requires fields: name, email, subject, message.",
+  "rca of the issue": "N/A — refactor verified working. $facet pipeline returns nested array-of-docs (e.g. total: [{n: 3}]); handler correctly unwraps to scalar ints, returns 0 when a bucket is empty."
+}

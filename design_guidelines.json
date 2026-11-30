@@ -1,0 +1,143 @@
+{
+  "theme": "dark",
+  "art_direction": "Editorial Luxury & Cinematic High-Contrast. Inspired by Awwwards-winning film production agencies. This combines deep obsidian/slate backgrounds with high-contrast stark white typography and warm sepia/cream accents. A mandatory fine grain/noise overlay across the entire site gives it an organic, celluloid feel.",
+  "typography": {
+    "headings": {
+      "font": "Cormorant Garamond",
+      "style": "Elegant, editorial, serif. Used in large, fluid sizes (text-5xl to text-7xl for hero). Tracking tight for large headlines. Mixed use of italic and regular weights for tension.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&display=swap"
+    },
+    "body": {
+      "font": "Manrope",
+      "style": "Sterile, clean, modern sans-serif. Creates stark contrast with the ornate serif headings.",
+      "import_url": "https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&display=swap"
+    },
+    "accent": {
+      "font": "Manrope",
+      "style": "Uppercase, tracking-[0.2em], text-xs to text-sm. Used for overlines, metadata, and chapter numbers."
+    }
+  },
+  "colors": {
+    "background": "#050505",
+    "surface": "#0A0A0A",
+    "surface_glass": "rgba(10, 10, 10, 0.6)",
+    "text_primary": "#F7F5F0",
+    "text_secondary": "#A19D94",
+    "accent": "#CBA36A",
+    "border": "rgba(247, 245, 240, 0.1)",
+    "notes": "No purple gradients. No generic tech blues. Strict adherence to cinematic luxury tones. Rely on texture (CSS noise) rather than flat colors."
+  },
+  "visual_enhancers": {
+    "grain_overlay": "A fixed full-screen div with pointer-events-none and a mix-blend-mode overlaying a subtle noise texture. (e.g. background-image: url('noise.png') or CSS equivalent).",
+    "custom_cursor": "A custom circular cursor using Framer Motion that scales up or displays 'PLAY' / 'VIEW' when hovering over interactive cinematic elements.",
+    "smooth_scroll": "Lenis is MANDATORY for smooth momentum scrolling. It gives the site 'weight'.",
+    "borders": "1px delicate borders (border-white/10) to separate grid items and create a 'Swiss' structural feel mixed with editorial layouts.",
+    "masks": "Heavy use of CSS clip-path or Framer Motion overflow-hidden for line-by-line typographic reveals."
+  },
+  "motion": {
+    "hero_reveal": "Masked line-by-line reveal on load. Words 'STREET', 'TALES', 'PRODUCTIONS' slide up from invisible masks, staggered.",
+    "marquee": "Extremely slow, smooth drift editorial ribbon using react-fast-marquee. Text: 'STORIES FROM THE STREET · CONCEPT TO FINAL FRAME · FILMS · SERIES · SHOWS'. Font: Cormorant Garamond Italic.",
+    "scroll_reveals": "Sections fade in and translate slightly upward on scroll using Framer Motion (whileInView).",
+    "hover_states": "Gallery images slightly scale down or reveal titles on hover. Focus on 'spotlight' clipping."
+  },
+  "layouts": {
+    "general": "Bento grids and asymmetrical editorial spreads. Break standard symmetry. Use large padding (p-12, p-24, py-32).",
+    "hero": "100vh height. Large typography taking center stage. Subtle background film-strip or parallax element. Very dark overlay to ensure text contrast.",
+    "the_craft_chapters": "Numbered manifesto format. Left column sticky chapter number (01 CONCEPT, 02 DEVELOPMENT), right column scrollable content and cinematic imagery.",
+    "filmography": "Gallery-style showcase. Irregular grid or masonry. Images clipped strictly. Hover reveals credit details.",
+    "founders": "Magazine-style spreads. Large portrait imagery, pull-quotes ('from concept writing to final finishing'), credits ticker.",
+    "services_pipeline": "Visual flow from concept to finishing, utilizing horizontal scrolling or staggered vertical layout.",
+    "contact": "Minimalist forms using Shadcn UI, completely styled to fit the dark editorial theme (border-white/20, bg-transparent). Email submission via Resend, saving to DB.",
+    "admin": "Protected /admin dashboard for viewing submissions. Strictly functional but styled with the same dark theme and Manrope font."
+  },
+  "component_path": {
+    "navigation": "Fixed/Sticky header with backdrop-blur-xl and bg-black/60.",
+    "buttons": "Minimalist, no border-radius (rounded-none), 1px solid border, hover:bg-white hover:text-black transition-colors.",
+    "forms": "Shadcn UI Input/Textarea but customized: rounded-none, border-b only or very subtle full border, focus:border-accent.",
+    "toast": "Sonner (dark theme configured)."
+  },
+  "image_urls": {
+    "hero_bg": {
+      "url": "https://images.unsplash.com/photo-1714201624928-d77515c6ffc8?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHw0fHxmaWxtJTIwc3RyaXAlMjBjZWxsdWxvaWQlMjB2aW50YWdlfGVufDB8fHx8MTc4NTg1NjEzN3ww&ixlib=rb-4.1.0&q=85",
+      "category": "Hero Background / Celluloid parallax element",
+      "description": "Vintage celluloid film strip to add texture to the hero background."
+    },
+    "bts_1": {
+      "url": "https://images.unsplash.com/photo-1632187989763-c9c620420b4d?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHw0fHxjaW5lbWF0aWMlMjBmaWxtJTIwc2V0JTIwYmVoaW5kJTIwdGhlJTIwc2NlbmVzfGVufDB8fHx8MTc4NTg1NjEzN3ww&ixlib=rb-4.1.0&q=85",
+      "category": "The Craft / Production",
+      "description": "Cinematic behind the scenes, camera crew."
+    },
+    "bts_2": {
+      "url": "https://images.unsplash.com/photo-1518929458119-e5bf444c30f4?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODF8MHwxfHNlYXJjaHwzfHxjaW5lbWF0aWMlMjBmaWxtJTIwc2V0JTIwYmVoaW5kJTIwdGhlJTIwc2NlbmVzfGVufDB8fHx8MTc4NTg1NjEzN3ww&ixlib=rb-4.1.0&q=85",
+      "category": "Filmography / Portfolio Gallery",
+      "description": "Cinematic shot of men outside, usable as film still."
+    },
+    "post_production": {
+      "url": "https://images.unsplash.com/photo-1574717025058-2f8737d2e2b7?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA3MDB8MHwxfHNlYXJjaHwxfHxmaWxtJTIwZWRpdGluZyUyMHN1aXRlJTIwcG9zdCUyMHByb2R1Y3Rpb24lMjBzdHVkaW98ZW58MHx8fHwxNzg1ODU2MTM3fDA&ixlib=rb-4.1.0&q=85",
+      "category": "The Craft / Post Production & Finishing",
+      "description": "Film editing suite laptop setup."
+    },
+    "clapperboard": {
+      "url": "https://images.unsplash.com/photo-1485846234645-a62644f84728?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHwxfHxjbGFwcGVyYm9hcmQlMjBmaWxtJTIwcHJvZHVjdGlvbnxlbnwwfHx8fDE3ODU4NTYxMzd8MA&ixlib=rb-4.1.0&q=85",
+      "category": "The Craft / Concept & Development",
+      "description": "Clapperboard in desert."
+    },
+    "founder_1": {
+      "url": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHwxfHxjaW5lbWF0aWMlMjBtb29kJTIwbGlnaHRpbmclMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODU4NTYxMzd8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Founders Section",
+      "description": "Cinematic portrait for founder representation."
+    },
+    "founder_2": {
+      "url": "https://images.unsplash.com/photo-1532170579297-281918c8ae72?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjY2NzN8MHwxfHNlYXJjaHw0fHxjaW5lbWF0aWMlMjBtb29kJTIwbGlnaHRpbmclMjBwb3J0cmFpdHxlbnwwfHx8fDE3ODU4NTYxMzd8MA&ixlib=rb-4.1.0&q=85",
+      "category": "Founders Section",
+      "description": "Cinematic portrait for founder representation."
+    }
+  },
+  "content_strategy": {
+    "founders": [
+      {
+        "name": "Rajesh Kumar Yadav",
+        "title": "Founder",
+        "bio": "15+ years in production & post-production. Credits include Delhi Crime S2/S3, Serious Men, Decoupled, House of Secrets, Jaadugar, Aranyak, Gulmohar, Tanaav. Landmark: associated with 'Boong,' first Indian film to receive BAFTA honour."
+      },
+      {
+        "name": "Krishna Pandey",
+        "title": "Co-founder / Filmmaker",
+        "bio": "Script Supervisor, Showrunner's Creative Associate, Director's Assistant on Netflix's Kaala Paani; Script Supervisor on Jaadugar, Amreen; Creative Head on Cartel (MX Player). Directed 'Haapus Ke Aam' (2025)."
+      }
+    ],
+    "services": [
+      "01 CONCEPT",
+      "02 DEVELOPMENT",
+      "03 PRODUCTION",
+      "04 POST",
+      "05 FINISHING"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "Execute the 'Editorial Luxury' aesthetic: Use Cormorant Garamond for ALL large headings and Manrope for body text and small uppercase labels.",
+    "Create a custom global CSS class for film grain (.film-grain) and overlay it with pointer-events: none on the layout wrapper.",
+    "Implement a Framer Motion custom cursor that tracks mouse position.",
+    "Integrate `@studio-freight/react-lenis` for smooth momentum scrolling. Wrap the entire application routing in Lenis.",
+    "Use framer-motion extensively for section-by-section reveals (fade in, translate Y).",
+    "Hero Section: Needs to be a massive typographic statement. Use line-by-line reveal animation using overflow: hidden wrappers around the words.",
+    "The Marquee: Use 'react-fast-marquee' for a very slow, continuous text ribbon that separates sections. Style it delicately (Cormorant Garamond italic).",
+    "Include a functional Contact Form storing to the database, integrated with Resend for emails.",
+    "Create a protected /admin route utilizing JWT authentication, fetching contact submissions in a Shadcn Table format. Styling here should match the site's dark UI.",
+    "DO NOT USE Inter or generic standard fonts. Adhere strictly to the chosen fonts.",
+    "Every button and interactive element needs a data-testid attribute.",
+    "Images MUST NOT exceed 80vh on mobile."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Create depth through layered design elements with z-index hierarchy and opacity/blending.",
+    "Use glass-morphism effects with backdrop filters where overlapping occurs.",
+    "You MUST NOT apply universal transition. Eg: 'transition: all'.",
+    "You MUST NOT center align the app container. No '.App { text-align: center; }'.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap. Provide massive paddings between sections (py-32).",
+    "Subtle grain textures, custom cursors, and entrance animations separate good from extraordinary.",
+    "NEVER use placeholder text or dummy image URLs. Only use the provided Unsplash URLs.",
+    "Use Phosphor Icons or Lucide for minimal UI iconography.",
+    "Toasts must use 'sonner'."
+  ]
+}
